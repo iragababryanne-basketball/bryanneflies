@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRAGABA Bryanne - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f0ff 0%, #fff5f7 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a2a7f 0%, #3d2463 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-emoji {
+            font-size: 2em;
+        }
+
+        .logo h1 {
+            color: #e6d5ff;
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #3d2463 0%, #2d1b4e 100%);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .nav-menu {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            color: #b19cd9;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        .nav-menu a:hover {
+            color: #e6d5ff;
+            background: rgba(177, 156, 217, 0.1);
+            border-bottom-color: #ff69b4;
+        }
+
+        .nav-menu a.active {
+            color: #ff69b4;
+            border-bottom-color: #ff69b4;
+            background: rgba(255, 105, 180, 0.1);
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: 2px solid #b19cd9;
+            border-radius: 25px;
+            font-size: 1em;
+            background: #fff;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(177, 156, 217, 0.2);
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 6px 20px rgba(177, 156, 217, 0.3);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 300px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h2 {
+            color: #2d1b4e;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero-text p {
+            color: #1a0f2e;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .projects-preview {
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .projects-preview h2 {
+            color: #4a2a7f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .projects-preview p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(177, 156, 217, 0.4);
+        }
+
+        .project-card h3 {
+            color: #2d1b4e;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #1a0f2e;
+            font-size: 1em;
+        }
+
+        .view-all-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .view-all-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 0 0 250px;
+        }
+
+        .about-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5em;
+            color: #2d1b4e;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .about-text p {
+            font-size: 1.1em;
+            color: #1a0f2e;
+            line-height: 1.8;
+        }
+
+        .video-container {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .video-container h3 {
+            color: #4a2a7f;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .about-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 213, 255, 0.95) 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-section h3 {
+            color: #4a2a7f;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .interest-card {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .interest-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(177, 156, 217, 0.4);
+        }
+
+        .interest-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .interest-card p {
+            color: #2d1b4e;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .interests-page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .interests-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .interests-title h2 {
+            color: #4a2a7f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .interests-title p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .interests-full-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .interest-full-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 213, 255, 0.95) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .interest-full-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(177, 156, 217, 0.4);
+        }
+
+        .interest-header {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ff69b4;
+        }
+
+        .interest-header .emoji {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .interest-header h3 {
+            color: #2d1b4e;
+            font-size: 1.8em;
+            margin: 0;
+        }
+
+        .interest-body {
+            padding: 25px;
+        }
+
+        .interest-body p {
+            color: #333;
+            font-size: 1em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .interest-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-container {
+            background: #000;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-container canvas {
+            border: 3px solid #ff69b4;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            background: #1a1a1a;
+        }
+
+        .game-controls {
+            margin-top: 15px;
+            color: #fff;
+        }
+
+        .game-controls p {
+            color: #b19cd9;
+            margin: 10px 0;
+        }
+
+        .game-button {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+
+        .game-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+        }
+
+        .music-player {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-player h4 {
+            color: #2d1b4e;
+            margin-bottom: 15px;
+        }
+
+        .music-player audio {
+            width: 100%;
+            max-width: 400px;
+            margin: 10px 0;
+        }
+
+        .inspiration-page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .inspiration-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .inspiration-title h2 {
+            color: #4a2a7f;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .inspiration-title p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .quote-section {
+            background: linear-gradient(135deg, #b19cd9 0%, #dda0dd 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quote-section blockquote {
+            color: #2d1b4e;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .quote-section p {
+            color: #1a0f2e;
+            font-size: 1.1em;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 213, 255, 0.95) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(177, 156, 217, 0.4);
+        }
+
+        .video-card-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .video-card-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-card-info {
+            padding: 20px;
+        }
+
+        .video-card-info h3 {
+            color: #4a2a7f;
+            margin-bottom: 10px;
+        }
+
+        .video-card-info p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #4a2a7f 0%, #3d2463 100%);
+            color: #e6d5ff;
+            padding: 40px 20px;
+            margin-top: 60px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            color: #ff69b4;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #b19cd9;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ff69b4;
+            text-decoration: underline;
+        }
+
+        .footer-section p {
+            color: #b19cd9;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.4em;
+            }
+
+            .nav-menu a {
+                padding: 12px 15px;
+                font-size: 0.85em;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h2 {
+                font-size: 2em;
+            }
+
+            .about-hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .projects-grid,
+            .interests-full-grid,
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-emoji">🐴 🦁 🐯</span>
+            <h1>IRAGABA Bryanne</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <ul class="nav-menu">
+            <li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+            <li><a onclick="showPage('about')" class="nav-link">About Me</a></li>
+            <li><a onclick="showPage('interests')" class="nav-link">My Interests</a></li>
+            <li><a onclick="showPage('projects')" class="nav-link">My Projects</a></li>
+            <li><a onclick="showPage('inspiration')" class="nav-link">Inspiration</a></li>
+            <li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search my portfolio...">
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <main class="main-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <img src="https://i.postimg.cc/rpcrsBfw/IRAGABA-Bryanne.jpg" alt="IRAGABA Bryanne" class="hero-image">
+                    <div class="hero-text">
+                        <h2>Welcome to my portfolio 👋</h2>
+                        <p>A new step to build, design, and create with purpose.</p>
+                        <button class="cta-button" onclick="showPage('about')">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="projects-preview">
+                <h2>Featured Projects 🚀</h2>
+                <p>Check out my amazing STEM projects below:</p>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>🤖 Robotics</h3>
+                        <p>Medicine Delivery Assistant</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>⚛️ Quantum</h3>
+                        <p>Quantum Computing Research</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>🏀 Basketball</h3>
+                        <p>Training & Performance Analysis</p>
+                    </div>
+                </div>
+                <button class="view-all-button" onclick="showPage('projects')">View All Projects →</button>
+            </section>
+        </main>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <main class="main-content">
+            <div class="about-container">
+                <section class="about-hero">
+                    <div class="about-image">
+                        <img src="https://i.postimg.cc/rpcrsBfw/IRAGABA-Bryanne.jpg" alt="IRAGABA Bryanne">
+                    </div>
+                    <div class="about-text">
+                        <h2>About Me 👋</h2>
+                        <p>Hi! I'm IRAGABA Bryanne, a passionate STEM enthusiast from Rwanda dedicated to building innovative solutions through technology. My journey in robotics, quantum computing, and basketball has shaped my problem-solving mindset and collaborative spirit. I believe in the power of education to transform lives and communities.</p>
+                    </div>
+                </section>
+
+                <!-- Inspiration Video -->
+                <div class="video-container">
+                    <h3>My Inspiration Video 🎬</h3>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/i0oWkRv4S78" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <section class="about-section">
+                    <h3>💕 My Interests</h3>
+                    <div class="interests-grid">
+                        <div class="interest-card">
+                            <span class="emoji">🤖</span>
+                            <p>Robotics & Automation</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">⚛️</span>
+                            <p>Quantum Computing</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">🏀</span>
+                            <p>Basketball & Sports</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">💻</span>
+                            <p>Web Development</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">🌍</span>
+                            <p>Community Impact</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h3>🎯 My Skills</h3>
+                    <div class="interests-grid">
+                        <div class="interest-card">
+                            <span class="emoji">🔧</span>
+                            <p><strong>Technical Skills</strong><br>HTML, CSS, JavaScript, Python</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">🧠</span>
+                            <p><strong>Problem Solving</strong><br>Algorithm Design, Debugging</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">🤝</span>
+                            <p><strong>Soft Skills</strong><br>Teamwork, Communication</p>
+                        </div>
+                        <div class="interest-card">
+                            <span class="emoji">📊</span>
+                            <p><strong>Data & Analysis</strong><br>Data Visualization, Statistics</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- MY INTERESTS PAGE -->
+    <div id="interests" class="page">
+        <main class="main-content">
+            <div class="interests-page-container">
+                <div class="interests-title">
+                    <h2>My Interests 💕</h2>
+                    <p>Discover what I'm passionate about and what brings me joy</p>
+                </div>
+
+                <div class="interests-full-grid">
+                    <!-- Relaxing Places -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🌿</span>
+                            <h3>Relaxing Places</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop" alt="Relaxing Places" class="interest-image">
+                            <p>I love finding peaceful and serene places to unwind and recharge. Nature has a way of calming the mind and inspiring creativity. Whether it's a quiet garden, a peaceful beach, or a mountain retreat, these spaces help me find balance in my busy life.</p>
+                            <p><strong>Why I Love It:</strong> Relaxation is essential for mental health and helps me stay focused and motivated in my work.</p>
+                        </div>
+                    </div>
+
+                    <!-- Basketball -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🏀</span>
+                            <h3>Basketball</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1546519638-68711109d298?w=500&h=300&fit=crop" alt="Basketball" class="interest-image">
+                            <p>Basketball is my passion! I love the sport for its teamwork, strategy, and the physical and mental challenges it presents. The game teaches discipline, perseverance, and the importance of working together to achieve goals.</p>
+                            <p><strong>Why I Love It:</strong> Every game is an opportunity to improve, learn from teammates, and push my limits both physically and mentally.</p>
+                        </div>
+                    </div>
+
+                    <!-- Art & Creativity -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🎨</span>
+                            <h3>Art & Creativity</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop" alt="Art & Creativity" class="interest-image">
+                            <p>Art and creativity are at the heart of everything I do. Whether it's designing websites, creating visual content, or expressing ideas through different mediums, I believe creativity is the bridge between technology and human emotion.</p>
+                            <p><strong>Why I Love It:</strong> Art allows me to express myself, communicate ideas visually, and create beautiful experiences for others.</p>
+                        </div>
+                    </div>
+
+                    <!-- Best Food -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🍕</span>
+                            <h3>Best Food</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=300&fit=crop" alt="Best Food" class="interest-image">
+                            <p>Food is more than just nutrition—it's a celebration of culture, creativity, and connection. I love exploring different cuisines, trying new recipes, and sharing meals with friends and family. Good food brings people together and creates lasting memories.</p>
+                            <p><strong>Why I Love It:</strong> Cooking and eating are forms of art that engage all the senses and bring joy to everyday life.</p>
+                        </div>
+                    </div>
+
+                    <!-- Music -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🎵</span>
+                            <h3>Music & Sound</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&h=300&fit=crop" alt="Music" class="interest-image">
+                            <p>Music is the universal language that connects us all. I love listening to different genres, from classical to contemporary, and I believe music has the power to inspire, heal, and transform emotions.</p>
+                            <p><strong>Why I Love It:</strong> Music brings joy, reduces stress, and creates a beautiful backdrop for life's moments.</p>
+                        </div>
+                    </div>
+
+                    <!-- Technology -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">💻</span>
+                            <h3>Technology & Innovation</h3>
+                        </div>
+                        <div class="interest-body">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop" alt="Technology" class="interest-image">
+                            <p>Technology fascinates me because it has the power to solve real-world problems and improve people's lives. I'm passionate about learning new technologies and using them to create innovative solutions.</p>
+                            <p><strong>Why I Love It:</strong> Technology is the future, and I want to be part of creating that future.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relaxation Game Section -->
+                <div class="about-section">
+                    <h3>🎮 Relax & Play - Flappy Bird Game</h3>
+                    <p>Take a break and play this fun relaxing game! Use SPACEBAR or CLICK to make the bird fly.</p>
+                    <div class="game-container">
+                        <canvas id="gameCanvas" width="400" height="400"></canvas>
+                        <div class="game-controls">
+                            <button class="game-button" onclick="startGame()">▶️ Start Game</button>
+                            <button class="game-button" onclick="resetGameState()">🔄 Reset</button>
+                            <p>Score: <span id="score">0</span></p>
+                            <p id="gameStatus">Click "Start Game" to begin!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relaxing Music Section -->
+                <div class="about-section">
+                    <h3>🎵 Relax with Classic Music</h3>
+                    <p>Listen to beautiful classical music while you relax:</p>
+                    <div class="music-player">
+                        <h4>🎼 Peaceful Piano Melody</h4>
+                        <audio controls style="width: 100%; max-width: 400px;">
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <div class="music-player">
+                        <h4>🎻 Relaxing Strings</h4>
+                        <audio controls style="width: 100%; max-width: 400px;">
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PROJECTS PAGE -->
+    <div id="projects" class="page">
+        <main class="main-content">
+            <div class="interests-page-container">
+                <div class="interests-title">
+                    <h2>My Projects 🚀</h2>
+                    <p>Explore my STEM projects showcasing innovation and technical expertise</p>
+                </div>
+
+                <div class="interests-full-grid">
+                    <!-- Robotics Project -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🤖</span>
+                            <h3>Robotics Project</h3>
+                        </div>
+                        <div class="interest-body">
+                            <p>An advanced robotic arm designed for precision medicine delivery in healthcare settings. This project combines mechanical engineering, sensor integration, and autonomous navigation.</p>
+                            <p><strong>Technologies:</strong> Python, Arduino, Mechanical Design, Circuit Design</p>
+                            <p><strong>Impact:</strong> This innovation can help improve healthcare delivery and reduce human error in medical procedures.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quantum Computing Project -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">⚛️</span>
+                            <h3>Quantum Computing</h3>
+                        </div>
+                        <div class="interest-body">
+                            <p>Research into quantum computing algorithms and their applications. This project explores quantum circuit design, qubit manipulation, and solving complex problems faster than classical computers.</p>
+                            <p><strong>Technologies:</strong> Qiskit, IBM Quantum, Python, Quantum Theory</p>
+                            <p><strong>Impact:</strong> Opening new possibilities for solving complex computational problems in cryptography and drug discovery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Basketball Project -->
+                    <div class="interest-full-card">
+                        <div class="interest-header">
+                            <span class="emoji">🏀</span>
+                            <h3>Basketball Performance</h3>
+                        </div>
+                        <div class="interest-body">
+                            <p>Performance analysis and training program development for basketball athletes. This project combines sports science, data analysis, and coaching methodology to improve player performance.</p>
+                            <p><strong>Technologies:</strong> Data Analysis, Video Analysis, Statistics, Python</p>
+                            <p><strong>Impact:</strong> Helping athletes improve their skills through data-driven insights and personalized training programs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- INSPIRATION PAGE -->
+    <div id="inspiration" class="page">
+        <main class="main-content">
+            <div class="inspiration-page-container">
+                <div class="inspiration-title">
+                    <h2>Inspiration & Motivation 🌟</h2>
+                    <p>Videos and quotes that inspire me to pursue my dreams</p>
+                </div>
+
+                <!-- Inspirational Quote -->
+                <div class="quote-section">
+                    <blockquote>"The only way to do great work is to love what you do." - Steve Jobs</blockquote>
+                    <p>This quote reminds me that passion is the fuel for success. When you love what you do, every challenge becomes an opportunity to grow.</p>
+                </div>
+
+                <!-- Inspiring Videos -->
+                <h3 style="text-align: center; color: #4a2a7f; font-size: 2em; margin: 40px 0 30px;">🎬 Inspiring Videos</h3>
+                <div class="videos-grid">
+                    <!-- Video 1 -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/i0oWkRv4S78" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>My Inspiration 🌟</h3>
+                            <p>A powerful video that motivates me to pursue my dreams and never give up on my goals.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 2 - Robotics -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>Robotics Innovation 🤖</h3>
+                            <p>Inspiring stories of how robotics is changing the world and solving real problems.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 3 - Quantum Computing -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>Quantum Computing Future ⚛️</h3>
+                            <p>Exploring the future of quantum computing and its potential to revolutionize technology.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 4 - Success Stories -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>Success Stories 🏆</h3>
+                            <p>Real stories of people who overcame challenges and achieved their dreams.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 5 - Innovation -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>Innovation & Technology 💡</h3>
+                            <p>How technology and innovation are shaping the future of our world.</p>
+                        </div>
+                    </div>
+
+                    <!-- Video 6 - Personal Growth -->
+                    <div class="video-card">
+                        <div class="video-card-thumbnail">
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="video-card-info">
+                            <h3>Personal Growth 📈</h3>
+                            <p>Inspiring talks about personal development and achieving your full potential.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <main class="main-content">
+            <div class="about-container">
+                <div class="interests-title">
+                    <h2>Get In Touch 📧</h2>
+                    <p>I'd love to hear from you! Feel free to reach out with any questions or opportunities.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+                    <!-- Contact Information -->
+                    <div class="about-section">
+                        <h3>Contact Information</h3>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #2d1b4e; margin-bottom: 8px;">📧 Email</h4>
+                            <p style="color: #666; margin: 0;">bryanne@example.com</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #2d1b4e; margin-bottom: 8px;">📱 Phone</h4>
+                            <p style="color: #666; margin: 0;">+250 (123) 456-7890</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #2d1b4e; margin-bottom: 8px;">📍 Location</h4>
+                            <p style="color: #666; margin: 0;">Kigali, Rwanda</p>
+                        </div>
+
+                        <div style="margin-bottom: 25px;">
+                            <h4 style="color: #2d1b4e; margin-bottom: 8px;">⏱️ Response Time</h4>
+                            <p style="color: #666; margin: 0;">I typically respond within 24-48 hours</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="about-section">
+                        <h3>Send Me a Message</h3>
+                        <form id="contactForm">
+                            <div style="margin-bottom: 20px;">
+                                <label for="name" style="display: block; color: #2d1b4e; font-weight: 600; margin-bottom: 8px;">Your Name *</label>
+                                <input type="text" id="name" name="name" required style="width: 100%; padding: 12px 15px; border: 2px solid #b19cd9; border-radius: 10px; font-size: 1em; font-family: inherit;">
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label for="email" style="display: block; color: #2d1b4e; font-weight: 600; margin-bottom: 8px;">Your Email *</label>
+                                <input type="email" id="email" name="email" required style="width: 100%; padding: 12px 15px; border: 2px solid #b19cd9; border-radius: 10px; font-size: 1em; font-family: inherit;">
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label for="subject" style="display: block; color: #2d1b4e; font-weight: 600; margin-bottom: 8px;">Subject *</label>
+                                <input type="text" id="subject" name="subject" required style="width: 100%; padding: 12px 15px; border: 2px solid #b19cd9; border-radius: 10px; font-size: 1em; font-family: inherit;">
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label for="message" style="display: block; color: #2d1b4e; font-weight: 600; margin-bottom: 8px;">Message *</label>
+                                <textarea id="message" name="message" required style="width: 100%; padding: 12px 15px; border: 2px solid #b19cd9; border-radius: 10px; font-size: 1em; font-family: inherit; min-height: 120px; resize: vertical;"></textarea>
+                            </div>
+
+                            <button type="submit" class="cta-button" style="width: 100%;">Send Message ✉️</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Follow Me 🌐</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal 📋</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <p>&copy; 2025 IRAGABA Bryanne. All rights reserved. ✨</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Game Variables
+        let gameRunning = false;
+        let gameInitialized = false;
+        let canvas, ctx, scoreDisplay, gameStatusDisplay;
+        let bird, pipes, score, frameCount;
+
+        // Initialize Game Variables
+        function initializeGame() {
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            scoreDisplay = document.getElementById('score');
+            gameStatusDisplay = document.getElementById('gameStatus');
+
+            bird = {
+                x: 50,
+                y: canvas.height / 2,
+                width: 20,
+                height: 20,
+                dy: 0,
+                gravity: 0.6,
+                jumpPower: -12
+            };
+
+            pipes = [];
+            score = 0;
+            frameCount = 0;
+            gameInitialized = true;
+        }
+
+        // Start Game
+        function startGame() {
+            if (!gameInitialized) {
+                initializeGame();
+            }
+            gameRunning = true;
+            gameStatusDisplay.textContent = '🎮 Game is running! Press SPACEBAR or CLICK to jump!';
+            gameLoop();
+        }
+
+        // Reset Game
+        function resetGameState() {
+            if (!gameInitialized) {
+                initializeGame();
+            }
+            gameRunning = false;
+            bird.y = canvas.height / 2;
+            bird.dy = 0;
+            pipes = [];
+            score = 0;
+            frameCount = 0;
+            scoreDisplay.textContent = score;
+            gameStatusDisplay.textContent = 'Click "Start Game" to begin!';
+            
+            // Draw initial state
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#FFD700';
+            ctx.fillRect(bird.x, bird.y, bird.width, bird.height);
+        }
+
+        function drawBird() {
+            ctx.fillStyle = '#FFD700';
+            ctx.fillRect(bird.x, bird.y, bird.width, bird.height);
+        }
+
+        function drawPipes() {
+            pipes.forEach(pipe => {
+                ctx.fillStyle = '#00AA00';
+                ctx.fillRect(pipe.x, 0, 50, pipe.topHeight);
+                ctx.fillRect(pipe.x, pipe.topHeight + 100, 50, canvas.height - pipe.topHeight - 100);
+            });
+        }
+
+        function updateGame() {
+            if (!gameRunning) return;
+
+            bird.dy += bird.gravity;
+            bird.y += bird.dy;
+
+            frameCount++;
+            if (frameCount % 90 === 0) {
+                let topHeight = Math.random() * (canvas.height - 150) + 25;
+                pipes.push({ x: canvas.width, topHeight: topHeight, scored: false });
+            }
+
+            pipes = pipes.filter(pipe => pipe.x > -50);
+
+            pipes.forEach(pipe => {
+                pipe.x -= 5;
+                if (pipe.x + 50 < bird.x && !pipe.scored) {
+                    score++;
+                    pipe.scored = true;
+                    scoreDisplay.textContent = score;
+                }
+            });
+
+            // Collision detection
+            if (bird.y + bird.height > canvas.height || bird.y < 0) {
+                gameRunning = false;
+                gameStatusDisplay.textContent = '❌ Game Over! Click "Start Game" to try again!';
+                return;
+            }
+
+            pipes.forEach(pipe => {
+                if (bird.x < pipe.x + 50 &&
+                    bird.x + bird.width > pipe.x &&
+                    (bird.y < pipe.topHeight || bird.y + bird.height > pipe.topHeight + 100)) {
+                    gameRunning = false;
+                    gameStatusDisplay.textContent = '❌ Game Over! Click "Start Game" to try again!';
+                    return;
+                }
+            });
+        }
+
+        function gameLoop() {
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (gameRunning) {
+                updateGame();
+            }
+
+            drawBird();
+            drawPipes();
+
+            if (gameRunning) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && gameRunning) {
+                e.preventDefault();
+                bird.dy = bird.jumpPower;
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (gameRunning && e.target.id === 'gameCanvas') {
+                bird.dy = bird.jumpPower;
+            }
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            window.scrollTo(0, 0);
+        }
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const allElements = document.querySelectorAll('h1, h2, h3, h4, p, a');
+                
+                allElements.forEach(element => {
+                    const text = element.textContent.toLowerCase();
+                    if (text.includes(searchTerm) && searchTerm !== '') {
+                        element.style.backgroundColor = 'yellow';
+                    } else {
+                        element.style.backgroundColor = 'transparent';
+                    }
+                });
+            });
+        }
+
+        // Contact Form
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!name || !email || !subject || !message) {
+                    alert('Please fill in all fields!');
+                    return;
+                }
+                
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address!');
+                    return;
+                }
+                
+                alert('Thank you for your message! I will get back to you soon.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
